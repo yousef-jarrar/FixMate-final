@@ -1,0 +1,74 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use App\Models\WalletTransaction;
+use Illuminate\Http\Request;
+
+class AdminWalletController extends Controller
+{
+    
+
+
+    public function index()
+    {
+         $transactions = WalletTransaction::with(['vendor', 'booking'])
+            ->latest()
+            ->paginate(10);
+
+        return view('pages.admin.wallet.index', compact('transactions'));
+    }
+
+    
+
+
+    public function create()
+    {
+         
+    }
+
+    
+
+
+    public function store(Request $request)
+    {
+         
+    }
+
+    
+
+
+    public function show(string $id)
+    {
+         
+    }
+
+    
+
+
+    public function edit(string $id)
+    {
+         
+    }
+
+    
+
+
+    public function update(Request $request, string $id)
+    {
+         
+    }
+
+    
+
+
+    public function destroy(string $id)
+    {
+         $transaction = WalletTransaction::findOrFail($id);
+        $transaction->delete();
+
+        return redirect()->route('admin.wallet.index')
+            ->with('success', 'تم حذف سجل حركة المحفظة بنجاح.');
+    }
+}
